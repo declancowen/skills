@@ -28,7 +28,7 @@ Use:
 3. Classify current-to-target relationship: net-new, extends existing, changes existing, replaces legacy, or validates uncertain capability.
 4. Define solution responsibilities and decision ownership.
 5. Load/read and apply `$architecture-standards` when available for material boundary, source-of-truth, contract, persistence, async, auth/tenancy, operability, cost, or maintainability decisions.
-6. If codebase context materially affects the solution and `$graphify` is available, use the current graph or update it before finalizing responsibilities. Record key graph signals in `quality-gates.md`.
+6. Use the optional codebase graph rule in `../SKILL.md` if a material ownership question needs it. Verify graph leads against source or approved decisions and record them in `quality-gates.md`.
 7. Identify technical validation points.
 8. Update `traceability.md` and `quality-gates.md`.
 
@@ -101,7 +101,7 @@ Solution Design is not ready unless:
 
 - source-of-truth decisions are explicit;
 - actor, surface, capability, data, integration, reporting, and control responsibilities are covered where relevant;
-- applicable Architecture Standards and Graphify decisions are recorded in `quality-gates.md`;
+- applicable Architecture Standards and codebase graph evidence are recorded in `quality-gates.md`;
 - solution choices trace to requirements, journeys, and process;
 - technical validation points are clear;
 - code-level tasks are not hidden inside conceptual solution prose.

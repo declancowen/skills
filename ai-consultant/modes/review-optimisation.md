@@ -22,7 +22,7 @@ Use:
 
 1. Read Review outputs and traceability.
 2. Capture what worked, what did not, what surprised the team, and what should change.
-3. Compare review outcomes against `quality-gates.md` to identify missed architecture, diff-review, Fallow, repo-audit, or Graphify signals.
+3. Compare review outcomes against `quality-gates.md` to identify missed architecture, diff-review, Fallow, repo-audit, or codebase graph signals.
 4. Separate remediation, optimisation, new capability, and parked ideas.
 5. Prioritise follow-up opportunities by value, urgency, risk, effort, and dependency.
 6. Recommend close, monitor, remediate, or create new demand(s).

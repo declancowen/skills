@@ -50,7 +50,7 @@ Use progressive disclosure: keep this file as the operating router, and load foc
 9. For Medium+ risk, broad audits, user-requested deep/harsh audit, devex/feature-gate risk, or visible structural complexity, load `references/deep-audit-dual-pass.md`. Run the correctness/safety pass and maintainability/structure pass separately before synthesis. Load `references/maintainability-rubric.md` for the structure pass.
 10. Assign health rating, risk score, and audit archetype tags.
 11. Build repo-total audit maps for high-risk capabilities, shared surfaces, architecture gaps, and material cost paths.
-12. Trace code paths deeply enough to understand invariants, ownership, callers, consumers, bypass paths, operational impact, and cost amplification.
+12. Trace code paths deeply enough to understand invariants, ownership, callers, consumers, bypass paths, operational impact, and cost amplification. Prefer an available, current Gortex index for non-trivial tracing; verify its worktree and indexed scope before relying on it, then confirm material paths in source and tests. Fall back to direct inspection when the graph is missing, stale, or incomplete. Use Graphify only if a material code-to-document relationship is hard to establish directly; neither graph satisfies an audit or clean-bill gate.
 13. Apply invariant/variant proof for Medium+ risk.
 14. Triage external findings against the current tree before fixing or clearing them.
 15. When external PR analysis or post-audit feedback finds a miss, import it into the audit ledger, classify the missed lens, and update prevention rules or skill guidance when the miss is systemic.

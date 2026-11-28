@@ -27,7 +27,7 @@ If evidence is unavailable, record the measurement gap rather than inventing a r
 2. Reconstruct intended outcomes and benefits.
 3. Compare actual results with baseline or expected direction.
 4. Assess qualitative feedback and operational impact.
-5. Review `quality-gates.md` to identify whether architecture, diff-review, Fallow, repo-audit, or Graphify evidence predicted or missed live outcomes.
+5. Review `quality-gates.md` to identify whether architecture, diff-review, Fallow, repo-audit, or codebase graph evidence predicted or missed live outcomes.
 6. Identify costs, trade-offs, unintended consequences, and evidence gaps.
 7. Recommend close, continue measuring, remediate, or create an optimisation demand.
 

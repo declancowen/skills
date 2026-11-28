@@ -73,7 +73,7 @@ Blocks: none
 | Gate | Status | Evidence | Next action |
 |---|---|---|---|
 | Architecture Standards | Not started | quality-gates.md | Decide applicability |
-| Graphify | Not started | quality-gates.md | Decide applicability |
+| Codebase graph | Not started | quality-gates.md | Optional; decide applicability |
 | Diff Review | Not started | quality-gates.md | Decide applicability |
 | Fallow | Not started | quality-gates.md | Decide applicability |
 | Repo Audit | Not started | quality-gates.md | Decide applicability |
@@ -134,7 +134,7 @@ Blocks: none
 | Gate | Skill | Available? | Applicable? | Status | Evidence | Notes |
 |---|---|---|---|---|---|---|
 | Architecture Standards | `$architecture-standards` | TBC | TBC | Not started |  | Load/read and apply throughout architecture, technical design and delivery decisions when available |
-| Graphify codebase map | `$graphify` | TBC | TBC | Not started |  | Apply for codebase-aware consultation; create the first graph, then update on later consultations |
+| Codebase graph | Gortex / Graphify | TBC | TBC | Not started |  | Optional: Gortex for code tracing; Graphify for hard-to-find code-to-doc links; avoid blanket refreshes |
 | Slice diff review | `$diff-review` | TBC | TBC | Not started |  | Load/read and apply after every implemented delivery slice |
 | Final diff review | `$diff-review` | TBC | TBC | Not started |  | Load/read and apply after Fallow, repo-audit and remediation |
 | Fallow static analysis | `$fallow` | TBC | TBC | Not started |  | Load/read and apply for TypeScript/JavaScript or configured Fallow repos |
@@ -144,7 +144,7 @@ Blocks: none
 | Checkpoint | Applies to | Decision / evidence | Status | Follow-up |
 |---|---|---|---|---|
 
-## Graphify codebase map
+## Optional codebase graph
 | Run | Scope | Mode | Outputs | Key signals used | Status |
 |---|---|---|---|---|---|
 

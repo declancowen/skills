@@ -37,7 +37,7 @@ If codebase context is unavailable and the design depends on it, mark the affect
 
 1. Read `qualify.md`, `traceability.md`, all relevant Design files, and current code/system evidence.
 2. Load/read and apply `$architecture-standards` when available before making material decisions about boundaries, owners, source of truth, public contracts, persistence, async workflows, auth/tenancy, shared abstractions, operability, cost, or maintainability.
-3. If codebase context is material and `$graphify` is available, create or update the graph before finalizing technical requirements or implementation slicing. Record graph outputs and signals in `quality-gates.md`.
+3. Use the optional codebase graph rule in `../SKILL.md` if a material design or slicing question needs it. Verify graph leads against source or approved decisions and record them in `quality-gates.md`.
 4. Identify missing upstream product, UX, process, or solution decisions and route them back.
 5. Create or update technical requirements that map to `BR-*`, `UX-*`, `PR-*`, and `SD-*`.
 6. Define technical decisions and architecture.

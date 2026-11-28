@@ -32,6 +32,7 @@ Use Fallow as a static-analysis signal source, then apply repo-aware judgement b
 - If Fallow reveals widespread duplication, health hotspots, large-file pressure, or advisory inventories after an architecture pass, treat that as evidence the current-state diagnosis or target-state design was incomplete. Do not reduce the response to warning cleanup.
 - For implementation work, prefer `architecture-standards` to decide the owning boundary and `repo-audit` to record fix batches, accepted exceptions, verification, and remaining risk, but do not block if those skills are unavailable.
 - Before declaring a remediation complete, check for second-order regressions Fallow campaigns often create: test-only exports in production modules, stale coverage artifacts, duplicate test assertions, helper buckets without owners, and public contract key drift after route/helper extraction.
+- An available, current Gortex index can help trace an ambiguous dependency or caller, but verify it against source, the active worktree, and Fallow's own mode and entry points. Do not run or refresh either graph as part of routine Fallow preflight or post-fix checks. Keep the focused Fallow reruns and final evidence set.
 - Never run `fallow watch` in an agent turn; it is interactive and does not exit.
 
 ## Workflow

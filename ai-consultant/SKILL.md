@@ -1,6 +1,6 @@
 ---
 name: ai-consultant
-description: Run end-to-end demand consulting work in local Markdown. Use when creating, shaping, decomposing, designing, planning, delivering, QA testing, releasing, or reviewing a demand through Discovery, Design, Deliver, and Review. Create and maintain an `AI consultant/<demand-name>/` folder with stage folders, Markdown artefacts, a root `qualify.md` control plan, `quality-gates.md`, traceability from business design and business requirements to technical requirements, delivery slices, QA evidence, release decisions, review outcomes, architecture standards, slice/final diff reviews, optional repo audits, optional Graphify codebase maps, and optional Fallow static-analysis evidence. Route to detailed lifecycle mode files and update completion status in the relevant Markdown files.
+description: Run end-to-end demand consulting work in local Markdown. Use when creating, shaping, decomposing, designing, planning, delivering, QA testing, releasing, or reviewing a demand through Discovery, Design, Deliver, and Review. Create and maintain an `AI consultant demand folder` folder with stage folders, Markdown artefacts, a root `qualify.md` control plan, `quality-gates.md`, traceability from business design and business requirements to technical requirements, delivery slices, QA evidence, release decisions, review outcomes, architecture standards, slice/final diff reviews, optional repo audits, optional codebase graph evidence, and optional Fallow static-analysis evidence. Route to detailed lifecycle mode files and update completion status in the relevant Markdown files.
 ---
 
 # AI Consultant
@@ -234,7 +234,7 @@ Always track:
 
 - backing skill/workflow availability and whether each gate is required, used, skipped, blocked, or not applicable;
 - Architecture Standards checkpoints and decisions;
-- Graphify graph creation/update status when codebase context is in scope;
+- codebase graph applicability and evidence when a graph was useful;
 - per-slice diff-review status and final branch-total diff-review status;
 - Fallow run state, findings, exceptions, and evidence when the repository is TypeScript/JavaScript or Fallow is already configured;
 - repo-audit status for material or broad codebase changes;
@@ -246,14 +246,14 @@ Use this status vocabulary: `Not applicable`, `Available`, `Unavailable`, `Requi
 
 AI Consultant remains the active orchestration skill. The gates below are skill-backed workflows to load, read, and apply inside the current AI Consultant lifecycle when they are available and applicable. Availability does not make every gate mandatory for every prompt; applicability depends on whether the demand touches architecture, codebase evidence, implementation, or release risk. If a gate is skipped, record why in `quality-gates.md`.
 
-At the start of every AI Consultant invocation, update or confirm the quality-gate applicability matrix. For `$graphify`, if codebase context is in scope and the graph exists, apply its update workflow; if no graph exists, create the first graph when install/runtime approval allows it. If codebase context is not in scope, record Graphify as `Not applicable` rather than applying it.
+At the start of every AI Consultant invocation, update or confirm the quality-gate applicability matrix. Do not build or refresh a graph merely because codebase context is in scope. Use direct source and decision records first; prefer available Gortex for non-trivial code tracing and consider Graphify only for a material code-to-document relationship that is hard to establish directly. Use a current index for the active worktree, refresh only on demand, and fall back to direct inspection if unavailable. Do not install tools as a preflight step. Index only approved source and documents; exclude secrets and customer data.
 
 When a gate is applicable and the backing skill is available, load/read that skill's own `SKILL.md` and required references, then execute its workflow inside the current AI Consultant run. Do not ask the user to invoke the dependent skill separately and do not hand off unless the user explicitly redirects. Do not reduce `$diff-review`, `$fallow`, or `$repo-audit` to a shell command or a short checklist. Their review/audit ledgers are source evidence and must be linked from `quality-gates.md`.
 
 | Gate | Use when | Timing | Output / evidence |
 |---|---|---|---|
 | `$architecture-standards` | Any Solution Design, Technical Design, delivery slice, implementation decision, boundary, source-of-truth, public contract, persistence, async workflow, auth/tenancy, shared abstraction, operability, cost, or maintainability concern. | Throughout Solution Design, Technical Design, Delivery Planning, Development, QA, Release, and any remediation loop. | Architecture decisions, boundary ownership, implementation placement, enforcement/tests, residual risks. |
-| `$graphify` | Codebase understanding would materially affect solution, technical design, delivery slicing, QA risk, or review. | At the start of each codebase-aware demand consultation. Apply full graph creation on first use, then update the graph on later consultations when the graph exists. | `graphify-out/GRAPH_REPORT.md`, `graphify-out/graph.html`, `graphify-out/graph.json`, plus key god nodes / surprising connections captured in `quality-gates.md`. |
+| Optional codebase graph | Gortex for non-trivial code tracing; Graphify only for a material code-to-spec or decision link that is hard to establish directly. | Before the question that needs it, not before/after every skill. Reuse a verified current index. | Record tool, scope, and material source-backed paths or decisions in `quality-gates.md`; graph output is advisory. |
 | `$diff-review` | A delivery slice changed code, config, schemas, tests, scripts, generated artefacts, or repo policy. | End of every implemented delivery slice and again at the final end after Fallow/repo-audit/remediation. Loop fixes and re-review until clean, blocked, or residual risk is explicitly accepted. | `.reviews/*`, findings, verification evidence, final all-clear or remaining risk. |
 | `$fallow` | The repository is TypeScript/JavaScript, Fallow is installed/configured, static analysis affects confidence, or the user asked for Fallow. | Near the end after implementation and focused tests, before final repo-audit/diff-review closure. Repeat after meaningful remediation that could change dead code, duplication, health, boundaries, or analyzer policy. | `.audits/fallow.md` or concise Fallow assessment, command evidence, accepted exceptions, remaining findings. |
 | `$repo-audit` | Material or broad codebase changes, architecture remediation, cross-cutting changes, high-risk release, messy current state, or the user wants whole-repo confidence beyond the diff. | Final end once delivery slices and slice diff reviews are clean; repeat after remediation until clean, blocked, or residual risk is explicitly accepted. | `.audits/*`, current-state findings, transition slices, clean conclusion or remaining risk. |
@@ -295,7 +295,7 @@ Treat the loaded `$repo-audit` workflow as the final whole-repo confidence gate 
 ### Quality gate sequence for code-changing demands
 
 1. Load/read and apply `$architecture-standards` during Solution Design and Technical Design to choose target boundaries, owners, contracts, source-of-truth decisions, and enforcement.
-2. If codebase context is in scope and `$graphify` is available, create or update the graph before finalizing technical design or delivery slices. If graph creation would require installing the package, install only when normal tool/network approval allows it; otherwise record `Blocked` or `Unavailable`.
+2. Before finalizing technical design or delivery slices, use an optional codebase graph only for a material tracing or code-to-document question under the applicability rules above. Keep working from source and docs if the tool is absent or not current.
 3. During Delivery Planning, include quality gates in each `DS-*` slice: architecture checkpoint, implementation verification, QA tests, slice diff review, and evidence.
 4. At the end of each implemented `DS-*` slice, apply the `$diff-review` workflow against the slice/branch state. Fix findings, update artefacts, and repeat diff review until it is clean, blocked, or a residual risk is explicitly accepted by the user.
 5. After all slices are implemented and QA is ready, apply the `$fallow` workflow when applicable. Fix or document findings by loading/reading and applying `$architecture-standards` for boundary/ownership decisions.
@@ -401,7 +401,7 @@ Do not disguise an assumption as a requirement. Do not make implementation commi
 8. Establish the minimum fact base required by each selected mode.
 9. Produce or update the correct Markdown artefacts.
 10. Update `traceability.md` with new or changed IDs and status.
-11. Update `quality-gates.md` with applicable architecture, Graphify, diff-review, Fallow, and repo-audit status.
+11. Update `quality-gates.md` with applicable architecture, codebase graph, diff-review, Fallow, and repo-audit status.
 12. Update `qualify.md` with status, blockers, omitted modes, and next action.
 13. Run each selected mode's review gate and every applicable integrated quality gate.
 14. State what changed, what remains blocked, and the recommended next useful mode.
@@ -452,7 +452,7 @@ Before completing work, confirm:
 - `traceability.md` links business design, business requirements, technical requirements, delivery slices, QA, release, and review where applicable;
 - only useful stages were selected, or full lifecycle execution was explicitly requested;
 - architecture-standards was used where architectural decisions or implementation boundaries mattered, or unavailability was recorded;
-- graphify was created/updated when codebase context materially affected decisions, or unavailability/not-applicable status was recorded;
+- any graph evidence used was current for the relevant worktree, scoped, and confirmed in source or approved docs;
 - slice and final diff reviews were run for code-changing delivery, looped until clean/blocked/accepted risk, or marked not applicable;
 - Fallow was run for applicable TypeScript/JavaScript/static-analysis contexts, or skipped with rationale;
 - repo-audit was run for material/broad codebase changes, or skipped with rationale;

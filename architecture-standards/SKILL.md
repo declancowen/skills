@@ -35,7 +35,7 @@ Use progressive disclosure: keep this file as the operating router, and load foc
 ## Core Workflow
 
 1. Frame the work as a business capability, user/system journey, and failure consequence.
-2. Identify the current repo architecture and preserve coherent existing patterns unless evidence justifies changing them.
+2. Read the repository's applicable architecture rules and decision records directly. Identify the current repo architecture and preserve coherent existing patterns unless evidence justifies changing them. For non-trivial boundary or caller tracing, prefer an available Gortex index verified against the active worktree; otherwise inspect source directly. Use Graphify only to locate hard-to-find links between code and relevant decisions/specs, not as a source of standards. After edits, run the relevant tests and fitness checks; let an existing watcher update its index or refresh only when a later query needs current results.
 3. Define the smallest complete change, explicit non-goals, and what can be reused, deleted, or kept local.
 4. Identify the owner of each relevant invariant, source of truth, public contract, side effect, and operational responsibility.
 5. Choose the lightest architecture shape that keeps the system correct, operable, cost-conscious, and evolvable.
